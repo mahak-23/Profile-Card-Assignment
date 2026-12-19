@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f9">
+  <title>Profile Card</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f3f5f9;
+      --card: #ffffff;
+      --text: #182235;
+      --muted: #68748a;
+      --accent: #6558e8;
+      --accent-soft: #eeecff;
+      --line: #e8ebf2;
+      --icon-tile: #f3f5f9;
+      --shadow: 0 24px 70px rgb(37 49 79 / 12%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px;
+      display: grid;
+      place-items: center;
+      background: var(--page);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    body.dark {
+      color-scheme: dark;
+      --page: #111522;
+      --card: #1b2131;
+      --text: #f2f4fb;
+      --muted: #a7b0c4;
+      --accent: #a59aff;
+      --accent-soft: #302c4c;
+      --line: #30384b;
+      --icon-tile: #30384b;
+      --shadow: 0 24px 70px rgb(0 0 0 / 32%);
+    }
+
+    .profile-card {
+      width: min(100%, 480px);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      transition: background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .card-top {
+      position: relative;
+      height: 128px;
+      background: linear-gradient(125deg, #6558e8, #9a78f2 58%, #e3a6d2);
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 13px;
+      border: 1px solid rgb(255 255 255 / 45%);
+      border-radius: 999px;
+      background: rgb(255 255 255 / 18%);
+      color: #fff;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 650;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    .theme-toggle:hover {
+      background: rgb(255 255 255 / 28%);
+    }
+
+    .theme-toggle:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+    }
+
+    .card-content {
+      position: relative;
+      padding: 0 32px 32px;
+    }
+
+    .avatar {
+      width: 92px;
+      height: 92px;
+      position: relative;
+      z-index: 1;
+      margin-top: 0;
+      transform: translateY(-46px);
+      margin-bottom: -46px;
+      display: grid;
+      place-items: center;
+      border: 5px solid var(--card);
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 30px;
+      font-weight: 750;
+      letter-spacing: -1px;
+    }
+
+    h1 {
+      margin: 18px 0 5px;
+      font-size: clamp(26px, 6vw, 32px);
+      letter-spacing: -1px;
+    }
+
+    .role {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .bio {
+      margin: 20px 0 24px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .skills-heading {
+      margin: 0 0 12px;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .skill {
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--page);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .contact {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .contact-heading {
+      margin: 0 0 12px;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 6px;
+    }
+
+    .contact-item {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 3px 6px;
+      border-radius: 10px;
+      transition: background-color 160ms ease;
+    }
+
+    .contact-item:hover {
+      background: var(--page);
+    }
+
+    .contact-link {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 4px;
+      border-radius: 6px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 160ms ease;
+    }
+
+    .contact-link:hover {
+      color: var(--text);
+    }
+
+    .contact-link:focus-visible,
+    .copy-contact:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .contact-icon {
+      width: 26px;
+      height: 26px;
+      flex: 0 0 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 7px;
+      background: var(--icon-tile);
+      color: var(--muted);
+    }
+
+    .contact-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .contact-icon.email {
+      color: #ea4335;
+    }
+
+    .contact-icon.linkedin {
+      color: #0a66c2;
+    }
+
+    .contact-icon.github {
+      color: #202938;
+    }
+
+    body.dark .contact-icon.email {
+      color: #ff776f;
+      background: #49303a;
+    }
+
+    body.dark .contact-icon.linkedin {
+      color: #55aaff;
+      background: #243c57;
+    }
+
+    body.dark .contact-icon.github {
+      color: #f1f4f8;
+      background: #3b465b;
+    }
+
+    .contact-label {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .copy-contact {
+      width: 28px;
+      height: 28px;
+      flex: 0 0 28px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .copy-contact:hover {
+      color: var(--accent);
+      background: var(--card);
+    }
+
+    .copy-contact svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 5;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      max-width: calc(100vw - 40px);
+      padding: 12px 12px 12px 16px;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 650;
+      box-shadow: 0 8px 28px rgb(0 0 0 / 20%);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .toast.success {
+      background: #16803c;
+    }
+
+    .toast.error {
+      background: #c93636;
+    }
+
+    .toast-close {
+      width: 26px;
+      height: 26px;
+      flex: 0 0 26px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .toast-close:hover {
+      background: rgb(255 255 255 / 18%);
+    }
+
+    @media (max-width: 420px) {
+      body {
+        padding: 16px;
+      }
+
+      .card-content {
+        padding: 0 24px 26px;
+      }
+
+      .card-top {
+        height: 112px;
+      }
+
+      .avatar {
+        width: 84px;
+        height: 84px;
+        transform: translateY(-42px);
+        margin-bottom: -42px;
+        font-size: 27px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="profile-card" aria-label="Personal profile">
+    <div class="card-top">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+        <span id="themeIcon" aria-hidden="true">☾</span>
+        <span id="themeLabel">Dark mode</span>
+      </button>
+    </div>
+    <section class="card-content">
+      <div class="avatar" aria-hidden="true">MK</div>
+      <h1>Mahak Kushwaha</h1>
+      <p class="role">Software Engineer</p>
+      <p class="bio">I am a passionate software engineer with experience in building web applications.</p>
+      <h2 class="skills-heading">Technical skills</h2>
+      <div class="skills" aria-label="Technical skills">
+        <span class="skill">JavaScript</span>
+        <span class="skill">React.js</span>
+        <span class="skill">Redux</span>
+      </div>
+      <section class="contact" aria-labelledby="contactHeading">
+        <h2 class="contact-heading" id="contactHeading">Contact</h2>
+        <div class="contact-list">
+          <a class="contact-link" href="mailto:mahak1923k@gmail.com">
+            <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 6 9-6" />
+              </svg></span>
+            <span class="contact-label">mahak1923k@gmail.com</span>
+          </a>
+          <a class="contact-link" href="https://www.linkedin.com/in/mahakkushwaha" target="_blank"
+            rel="noopener noreferrer">
+            <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2ZM8.3 18H5.7V9.6h2.6ZM7 8.45a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3ZM18.3 18h-2.6v-4.1c0-1-.02-2.2-1.35-2.2s-1.56 1.05-1.56 2.13V18h-2.6V9.6h2.5v1.15h.04a2.75 2.75 0 0 1 2.48-1.36c2.65 0 3.14 1.75 3.14 4.02Z" />
+              </svg></span>
+            <span class="contact-label">linkedin.com/in/mahakkushwaha</span>
+          </a>
+          <a class="contact-link" href="https://github.com/mahak-23" target="_blank" rel="noopener noreferrer">
+            <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.31-3.76-1.31-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.1 5.53.4.34.75 1 .75 2.02v3.1c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
+              </svg></span>
+            <span class="contact-label">github.com/mahak-23</span>
+          </a>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div class="toast" id="copyToast" role="status" aria-live="polite"><span id="toastMessage"></span><button
+      class="toast-close" id="toastClose" type="button" aria-label="Close notification">×</button></div>
+  <script>
+    const toggle = document.getElementById('themeToggle');
+    const label = document.getElementById('themeLabel');
+    const icon = document.getElementById('themeIcon');
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    const savedTheme = localStorage.getItem('profile-card-theme');
+    if (savedTheme === 'dark') document.body.classList.add('dark');
+    const initialDark = document.body.classList.contains('dark');
+    toggle.setAttribute('aria-pressed', String(initialDark));
+    toggle.setAttribute('aria-label', `Switch to ${initialDark ? 'light' : 'dark'} mode`);
+    label.textContent = initialDark ? 'Light mode' : 'Dark mode';
+    icon.textContent = initialDark ? '☀' : '☾';
+    themeColor.content = initialDark ? '#111522' : '#f3f5f9';
+
+    toggle.addEventListener('click', () => {
+      const isDark = document.body.classList.toggle('dark');
+      localStorage.setItem('profile-card-theme', isDark ? 'dark' : 'light');
+      toggle.setAttribute('aria-pressed', String(isDark));
+      toggle.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
+      label.textContent = isDark ? 'Light mode' : 'Dark mode';
+      icon.textContent = isDark ? '☀' : '☾';
+      document.querySelector('meta[name="theme-color"]').content = isDark ? '#111522' : '#f3f5f9';
+    });
+
+    const contactAnchors = document.querySelectorAll('.contact-list > a.contact-link');
+    const copySvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>';
+    contactAnchors.forEach((anchor) => {
+      const href = anchor.getAttribute('href');
+      const value = href.startsWith('mailto:') ? href.slice(7) : href;
+      const service = href.startsWith('mailto:') ? 'email' : href.includes('linkedin') ? 'linkedin' : 'github';
+      anchor.querySelector('.contact-icon').classList.add(service);
+      const item = document.createElement('div');
+      item.className = 'contact-item';
+      anchor.parentNode.insertBefore(item, anchor);
+      item.appendChild(anchor);
+      const copyButton = document.createElement('button');
+      copyButton.className = 'copy-contact';
+      copyButton.type = 'button';
+      copyButton.setAttribute('aria-label', `Copy ${service === 'email' ? 'email address' : `${service} profile link`}`);
+      copyButton.title = `Copy ${service === 'email' ? 'email address' : `${service} profile link`}`;
+      copyButton.dataset.copy = value;
+      copyButton.dataset.copyLabel = service === 'email' ? 'Email address' : `${service === 'linkedin' ? 'LinkedIn' : 'GitHub'} profile link`;
+      copyButton.innerHTML = copySvg;
+      item.appendChild(copyButton);
+    });
+
+    const copyToast = document.getElementById('copyToast');
+    const toastMessage = document.getElementById('toastMessage');
+    let toastTimer;
+    function showToast(message, type) {
+      clearTimeout(toastTimer);
+      toastMessage.textContent = message;
+      copyToast.className = `toast ${type} show`;
+      toastTimer = setTimeout(() => copyToast.classList.remove('show'), 3000);
+    }
+    document.getElementById('toastClose').addEventListener('click', () => {
+      clearTimeout(toastTimer);
+      copyToast.classList.remove('show');
+    });
+    document.querySelectorAll('.copy-contact').forEach((button) => {
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(button.dataset.copy);
+          showToast(`${button.dataset.copyLabel} copied`, 'success');
+        } catch {
+          showToast('Could not copy. Please copy the link manually.', 'error');
+        }
+      });
+    });
+
+  </script>
+</body>
+
+</html>
